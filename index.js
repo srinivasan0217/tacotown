@@ -52,7 +52,7 @@ app.post("/recipe", (req, res) => {
     }
 
   }
-  res.redirect("index.ejs", data);
+  res.render("index.ejs", data);
 
 
 });
