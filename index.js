@@ -12,12 +12,13 @@ app.use(express.static("public"));
 app.use(bodyParser.urlencoded({ extended: true }));
 
 app.get("/", (req, res) => {
-  res.render("index.ejs", data);
+  res.render("index.ejs", {});
 });
 
-let data = {};
+
 
 app.post("/recipe", (req, res) => {
+  let data = {};
   //Step 3: Write your code here to make this behave like the solution website.
   //Step 4: Add code to views/index.ejs to use the recieved recipe object.
 
@@ -51,7 +52,7 @@ app.post("/recipe", (req, res) => {
     }
 
   }
-  res.redirect("/");
+  res.redirect("index.ejs", data);
 
 
 });
