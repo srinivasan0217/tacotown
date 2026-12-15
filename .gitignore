@@ -1,0 +1,6 @@
+node_modules/
+.env
+solution.ejs
+solution.js
+.DS_Store
+
