@@ -1,5 +1,6 @@
 import express from "express";
 import bodyParser from "body-parser";
+import session from "express-session";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -10,9 +11,18 @@ const recipeJSON =
 // const data = JSON.parse(recipeJSON);
 app.use(express.static("public"));
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(session({
+  secret: process.env.SESSION_SECRET || "tacotown-secret",
+  resave: false,
+  saveUninitialized: false
+}));
 
 app.get("/", (req, res) => {
-  res.render("index.ejs", {});
+  const data = req.session.recipeData || {};
+
+  delete req.session.recipeData;
+
+  res.render("index.ejs", data);
 });
 
 
@@ -52,7 +62,8 @@ app.post("/recipe", (req, res) => {
     }
 
   }
-  res.render("index.ejs", data);
+  req.session.recipeData = data;
+  res.redirect("/");
 
 
 });
